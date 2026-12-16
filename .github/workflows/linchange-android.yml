@@ -34,3 +34,5 @@ jobs:
           path: |
             app/build/outputs/apk/generic/**/*.apk
           if-no-files-found: error
+
+# Linchange Android fork build (registration touch).
