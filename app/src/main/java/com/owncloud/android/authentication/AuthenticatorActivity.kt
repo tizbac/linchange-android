@@ -455,8 +455,8 @@ open class AuthenticatorActivity :
 
         binding.hostUrlInput.imeOptions = EditorInfo.IME_ACTION_NEXT
         binding.hostUrlInput.setOnEditorActionListener(this)
-        binding.signInButton.setOnClickListener { linchangeSignIn() }
-        binding.appPasswordInput.setOnEditorActionListener { _, actionId, _ ->
+        binding.signInButton?.setOnClickListener { linchangeSignIn() }
+        binding.appPasswordInput?.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 linchangeSignIn()
                 true
@@ -714,8 +714,8 @@ open class AuthenticatorActivity :
     private fun linchangeSignIn() {
         val binding = accountSetupBinding ?: return
         val rawUrl = binding.hostUrlInput.text?.toString()?.trim().orEmpty()
-        val account = binding.usernameInput.text?.toString()?.trim().orEmpty()
-        val password = binding.appPasswordInput.text?.toString()?.trim().orEmpty()
+        val account = binding.usernameInput?.text?.toString()?.trim().orEmpty()
+        val password = binding.appPasswordInput?.text?.toString()?.trim().orEmpty()
         if (rawUrl.isEmpty() || account.isEmpty() || password.isEmpty()) {
             SnackbarUtil.show(binding.scroll, R.string.auth_linchange_fields_required)
             return
