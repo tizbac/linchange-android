@@ -1,0 +1,36 @@
+# Builds the Linchange Android app (generic flavor, debug APK) on push or
+# manual run and uploads the artifact. No Play Store signing service or
+# Nextcloud update endpoint is involved.
+name: Linchange Android
+on:
+  push:
+    branches: ["master", "main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Assemble generic debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleGenericDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linchange-android
+          path: |
+            app/build/outputs/apk/generic/**/*.apk
+          if-no-files-found: error
