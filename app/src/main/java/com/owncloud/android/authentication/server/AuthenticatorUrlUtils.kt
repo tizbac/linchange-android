@@ -14,7 +14,7 @@ import java.net.URI
  */
 object AuthenticatorUrlUtils {
 
-    private const val REMOTE_PHP_PATH = "/remote.php/dav"
+    private const val REMOTE_PHP_PATH = "/webdav"
 
     fun normalizeUrlSuffix(url: String): String {
         var normalizedUrl = url

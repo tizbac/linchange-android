@@ -5,7 +5,7 @@
 androidCommonLibraryVersion = "580a84868ae2af10b2ace13dadc083f166047493"
 androidGifDrawableVersion = "1.2.32"
 androidImageCropperVersion = "4.7.0"
-androidLibraryVersion ="06aa9430d023bd0f4e8f86dc3d06f38c3b2a1670"
+androidLibraryVersion ="98da90ac84f938ea41f59e1c75a5f6ce2e1628c0"
 androidOpensslVersion = "3.5.10.1"
 androidPluginVersion = "9.5.3"
 androidsvgVersion = "1.4"
@@ -87,7 +87,7 @@ kotlinxCoroutinesVersion = "1.11.0"
 
 [libraries]
 # Crypto
-android-library = { module = "com.github.nextcloud:android-library", version.ref = "androidLibraryVersion" }
+android-library = { module = "com.github.tizbac:android-library", version.ref = "androidLibraryVersion" }
 android-openssl = { module = "com.github.nextcloud-releases:android-openssl", version.ref = "androidOpensslVersion" }
 conscrypt-android = { module = "org.conscrypt:conscrypt-android", version.ref = "conscryptAndroidVersion" }
 bcpkix-jdk18on = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bcpkixJdk18onVersion" }

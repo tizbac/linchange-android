@@ -79,6 +79,55 @@
                 </com.google.android.material.textfield.TextInputLayout>
             </FrameLayout>
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/username_container"
+                style="@style/Widget.App.Login.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/auth_account_address"
+                android:theme="@style/TextInputLayoutLogin"
+                app:endIconMode="none">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/username_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress|textNoSuggestions"
+                    android:lines="1"
+                    android:paddingStart="@dimen/standard_padding"
+                    android:paddingEnd="@dimen/alternate_padding_right"
+                    android:textColor="@color/login_text_color" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/app_password_container"
+                style="@style/Widget.App.Login.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/auth_application_password"
+                android:theme="@style/TextInputLayoutLogin"
+                app:endIconMode="none">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/app_password_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword"
+                    android:lines="1"
+                    android:paddingStart="@dimen/standard_padding"
+                    android:paddingEnd="@dimen/alternate_padding_right"
+                    android:textColor="@color/login_text_color" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Button
+                android:id="@+id/sign_in_button"
+                style="@style/Button.Login"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/standard_half_padding"
+                android:text="@string/auth_sign_in" />
+
             <Spinner
                 android:id="@+id/servers_spinner"
                 android:layout_width="wrap_content"

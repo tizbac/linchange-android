@@ -455,6 +455,15 @@ open class AuthenticatorActivity :
 
         binding.hostUrlInput.imeOptions = EditorInfo.IME_ACTION_NEXT
         binding.hostUrlInput.setOnEditorActionListener(this)
+        binding.signInButton.setOnClickListener { linchangeSignIn() }
+        binding.appPasswordInput.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                linchangeSignIn()
+                true
+            } else {
+                false
+            }
+        }
     }
 
     private fun showEnforcedServers(binding: AccountSetupBinding) {
@@ -696,9 +705,33 @@ open class AuthenticatorActivity :
 
     // region Server check
     private fun checkServerFromInput() {
-        loginFlow.isCompleted = false
-        isRedirectedToTheDefaultBrowser = false
-        checkOcServer()
+        linchangeSignIn()
+    }
+
+    // linchangeSignIn is the linchange login: the server address, the account
+    // address and an application password. It validates the WebDAV root with
+    // HTTP Basic instead of Nextcloud's status.php/login-flow/OCS chain.
+    private fun linchangeSignIn() {
+        val binding = accountSetupBinding ?: return
+        val rawUrl = binding.hostUrlInput.text?.toString()?.trim().orEmpty()
+        val account = binding.usernameInput.text?.toString()?.trim().orEmpty()
+        val password = binding.appPasswordInput.text?.toString()?.trim().orEmpty()
+        if (rawUrl.isEmpty() || account.isEmpty() || password.isEmpty()) {
+            SnackbarUtil.show(binding.scroll, R.string.auth_linchange_fields_required)
+            return
+        }
+
+        val normalizedUrl = normalizeUrlSuffix(
+            toAsciiDomainOrKeep(normalizeSchemeOrKeep(stripIndexPhpOrAppsFiles(rawUrl)))
+        )
+        serverInfo.mBaseUrl = normalizedUrl
+        serverInfo.mIsSslConn = normalizedUrl.startsWith(HTTPS_PROTOCOL)
+        // linchange is not Nextcloud, but the app gates newer features on a
+        // version. Keep it at the minimum supported release so those gates
+        // stay off.
+        serverInfo.mVersion = OwnCloudVersion("23.0.0")
+        viewModel.credentials = LoginUrlInfo(normalizedUrl, account, password)
+        checkBasicAuthorization(account, password)
     }
 
     @SuppressFBWarnings("NP")

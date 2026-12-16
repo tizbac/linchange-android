@@ -18,7 +18,6 @@ import com.owncloud.android.lib.common.OwnCloudCredentials
 import com.owncloud.android.lib.common.UserInfo
 import com.owncloud.android.lib.common.operations.RemoteOperationResult
 import com.owncloud.android.lib.resources.files.ExistenceCheckRemoteOperation
-import com.owncloud.android.lib.resources.users.GetUserInfoRemoteOperation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -27,21 +26,21 @@ class CredentialsVerifier(private val context: Context) {
     suspend fun verify(url: String, credentials: OwnCloudCredentials): RemoteOperationResult<UserInfo?> =
         withContext(Dispatchers.IO) {
             val uri = url.toUri()
-            val nextcloudClient = OwnCloudClientFactory.createNextcloudClient(
-                uri,
-                credentials.username,
-                credentials.toOkHttpCredentials(),
-                context,
-                true
+            // linchange has no OCS user profile: the Basic credentials already
+            // name the account, so the WebDAV root is the whole check.
+            val userInfo = UserInfo(
+                id = credentials.username,
+                enabled = true,
+                displayName = credentials.username,
+                email = null,
+                phone = null,
+                address = null,
+                website = null,
+                twitter = null,
+                quota = null,
+                groups = null,
             )
-
-            val userInfoResult: RemoteOperationResult<UserInfo?> =
-                GetUserInfoRemoteOperation().execute(nextcloudClient)
-            if (!userInfoResult.isSuccess) {
-                return@withContext userInfoResult
-            }
-
-            checkRootFolderAccess(uri, credentials, userInfoResult.resultData)
+            checkRootFolderAccess(uri, credentials, userInfo)
         }
 
     @Suppress("DEPRECATION")

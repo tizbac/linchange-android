@@ -27,6 +27,11 @@
     <string name="office_user_agent">Mozilla/5.0 (Android %1$s) Mobile Linchange-android/%2$s</string>
     <string name="name_for_branded_user_agent">Linchange</string>
 
+    <string name="auth_account_address">Account address</string>
+    <string name="auth_application_password">Application password</string>
+    <string name="auth_sign_in">Sign in</string>
+    <string name="auth_linchange_fields_required">Enter the server address, account address and application password.</string>
+
     <!-- URLs and flags related -->
     <bool name="show_server_url_input">true</bool>
     <bool name="show_provider_or_own_installation">true</bool>
