@@ -31,6 +31,11 @@
     <string name="auth_application_password">Application password</string>
     <string name="auth_sign_in">Sign in</string>
     <string name="auth_linchange_fields_required">Enter the server address, account address and application password.</string>
+    <string name="auth_app_token_button">Get application password in browser</string>
+    <string name="auth_app_token_starting">Requesting an application password…</string>
+    <string name="auth_app_token_waiting">Approve the request in the browser, then wait here…</string>
+    <string name="auth_app_token_failed">The application password could not be obtained.</string>
+    <string name="auth_app_token_need_server">Enter the server address first.</string>
 
     <!-- URLs and flags related -->
     <bool name="show_server_url_input">true</bool>

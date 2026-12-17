@@ -456,6 +456,7 @@ open class AuthenticatorActivity :
         binding.hostUrlInput.imeOptions = EditorInfo.IME_ACTION_NEXT
         binding.hostUrlInput.setOnEditorActionListener(this)
         binding.signInButton?.setOnClickListener { linchangeSignIn() }
+        binding.appTokenButton?.setOnClickListener { linchangeAppToken() }
         binding.appPasswordInput?.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 linchangeSignIn()
@@ -732,6 +733,48 @@ open class AuthenticatorActivity :
         serverInfo.mVersion = OwnCloudVersion("23.0.0")
         viewModel.credentials = LoginUrlInfo(normalizedUrl, account, password)
         checkBasicAuthorization(account, password)
+    }
+
+    // linchangeAppToken obtains an application password through the browser
+    // approval, the same flow the desktop client and MailCraft use: ask the
+    // server for a short approval, open its page, poll until it is allowed, then
+    // sign in with the returned password. The account password is never typed
+    // here.
+    private fun linchangeAppToken() {
+        val binding = accountSetupBinding ?: return
+        val rawUrl = binding.hostUrlInput.text?.toString()?.trim().orEmpty()
+        if (rawUrl.isEmpty()) {
+            SnackbarUtil.show(binding.scroll, R.string.auth_app_token_need_server)
+            return
+        }
+        val normalizedUrl = normalizeUrlSuffix(
+            toAsciiDomainOrKeep(normalizeSchemeOrKeep(stripIndexPhpOrAppsFiles(rawUrl)))
+        )
+        binding.appTokenButton?.isEnabled = false
+        binding.appTokenStatus?.visibility = View.VISIBLE
+        binding.appTokenStatus?.text = getString(R.string.auth_app_token_starting)
+        lifecycleScope.launch {
+            try {
+                val grant = withContext(Dispatchers.IO) {
+                    LinchangeAppTokenAuth(normalizedUrl, "Linchange on this device").start()
+                }
+                startActivity(Intent(Intent.ACTION_VIEW, grant.verificationUrl.toUri()))
+                binding.appTokenStatus?.text = getString(R.string.auth_app_token_waiting)
+                val (user, password) = withContext(Dispatchers.IO) {
+                    LinchangeAppTokenAuth(normalizedUrl, "").poll(grant) { false }
+                }
+                if (user.isNotEmpty()) {
+                    binding.usernameInput?.setText(user)
+                }
+                binding.appPasswordInput?.setText(password)
+                binding.appTokenStatus?.visibility = View.GONE
+                binding.appTokenButton?.isEnabled = true
+                linchangeSignIn()
+            } catch (e: Exception) {
+                binding.appTokenButton?.isEnabled = true
+                binding.appTokenStatus?.text = e.message?.takeIf { it.isNotBlank() } ?: getString(R.string.auth_app_token_failed)
+            }
+        }
     }
 
     @SuppressFBWarnings("NP")

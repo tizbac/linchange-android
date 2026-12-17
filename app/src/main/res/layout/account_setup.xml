@@ -121,6 +121,21 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <Button
+                android:id="@+id/app_token_button"
+                style="@style/Button.Login"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/standard_half_padding"
+                android:text="@string/auth_app_token_button" />
+
+            <TextView
+                android:id="@+id/app_token_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white_helper_text"
+                android:visibility="gone" />
+
+            <Button
                 android:id="@+id/sign_in_button"
                 style="@style/Button.Login"
                 android:layout_width="match_parent"
